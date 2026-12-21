@@ -32,10 +32,54 @@
 
         .preview-area {
             flex-grow: 1;
-            padding: 40px;
+            padding: 24px 40px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .preview-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            padding: 6px 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        .preview-toolbar button {
+            background: #2d2d2d;
+            color: #e0e0e0;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .preview-toolbar button:hover { background: #3a3a3a; border-color: #4ade80; }
+        .preview-toolbar button.active { background: #198754; border-color: #4ade80; color: #fff; }
+        .preview-zoom-label {
+            font-size: 12px;
+            color: #bbb;
+            min-width: 64px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .preview-stage {
             display: flex;
             justify-content: center;
-            overflow-y: auto;
+            align-items: flex-start;
         }
 
         h2 { color: #4ade80; margin-top: 0; border-bottom: 2px solid #4ade80; padding-bottom: 10px; font-size: 20px;}
@@ -130,17 +174,17 @@
 
         @media screen and (max-width: 800px) {
             body { flex-direction: column; height: auto; }
-            .sidebar { width: 100%; height: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-            .preview-area { padding: 20px 10px; overflow-x: auto; justify-content: flex-start; }
-            .a4-paper { margin: 0 auto; }
+            .sidebar { width: 100%; height: auto; box-sizing: border-box; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+            .preview-area { padding: 16px 10px 30px; overflow-x: hidden; }
         }
 
         @media print {
             @page { size: A4 portrait; margin: 0; }
             html, body { display: block; width: 210mm; height: 297mm; margin: 0; padding: 0; overflow: hidden; background: white; }
-            .sidebar { display: none !important; }
+            .sidebar, .preview-toolbar { display: none !important; }
             .preview-area { padding: 0 !important; margin: 0 !important; display: block; overflow: visible; }
-            .a4-paper { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 297mm !important; min-height: 0 !important; page-break-after: avoid; page-break-inside: avoid; }
+            .preview-stage { width: auto !important; height: auto !important; display: block !important; margin: 0 !important; }
+            .a4-paper { transform: none !important; box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 297mm !important; min-height: 0 !important; page-break-after: avoid; page-break-inside: avoid; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
     </style>
@@ -191,12 +235,12 @@
                 <select id="courseSelect" name="course_preset">
                     <option value="">-- Select Course (Use editable blocks if missing) --</option>
                     <optgroup label="1st Year, 1st Semester">
-                        <option value="EEE 1102">EEE 1102 - Electrical Circuits I Lab</option>
-                        <option value="EEE 1110">EEE 1110 - Programming Language Lab</option>
+                        <option value="EEE 1102">EEE 1102 - Electrical Circuits-I Lab</option>
+                        <option value="EEE 1110">EEE 1110 - Programming Language Laboratory</option>
                     </optgroup>
                     <optgroup label="1st Year, 2nd Semester">
-                        <option value="EEE 1202">EEE 1202 - Electrical Circuits II Lab</option>
-                        <option value="EEE 1204">EEE 1204 - Electronics I Lab</option>
+                        <option value="EEE 1202">EEE 1202 - Electrical Circuit-II Lab</option>
+                        <option value="EEE 1204">EEE 1204 - Electronic Circuits - I Lab</option>
                     </optgroup>
                     <optgroup label="2nd Year, 1st Semester">
                         <option value="EEE 2104">EEE 2104 - Digital Circuit Design Lab</option>
@@ -204,15 +248,18 @@
                     </optgroup>
                     <optgroup label="2nd Year, 2nd Semester">
                         <option value="EEE 2200" selected>EEE 2200 - Electrical Installations</option>
-                        <option value="EEE 2204">EEE 2204 - Electronics II Lab</option>
+                        <option value="EEE 2204">EEE 2204 - Electronic Circuits – II Lab</option>
                         <option value="EEE 2210">EEE 2210 - Electronics Simulation Lab</option>
                         <option value="EEE 2226">EEE 2226 - Numerical Methods for Engineering Lab</option>
                     </optgroup>
                     <optgroup label="3rd Year, 1st Semester">
-                        <option value="EEE 3110">EEE 3110 - Microcontroller and Microprocessor Lab</option>
+                        <option value="EEE 3100">EEE 3100 - Fundamentals of Electrical Design</option>
+                        <option value="EEE 3106">EEE 3106 - Power Systems Lab</option>
+                        <option value="EEE 3110">EEE 3110 - Microcontroller and Microprocessor Laboratory</option>
                     </optgroup>
                     <optgroup label="3rd Year, 2nd Semester">
-                        <option value="EEE 3208">EEE 3208 - Communication Engineering Lab</option>
+                        <option value="EEE 3208">EEE 3208 - Communication Theory Lab</option>
+                        <option value="EEE 3212">EEE 3212 - Electrical and Electronics Instrumentation Lab</option>
                         <option value="EEE 3218">EEE 3218 - Digital Signal Processing Lab</option>
                     </optgroup>
                 </select>
@@ -331,8 +378,16 @@
         </form>
     </div>
 
-    <div class="preview-area">
-        <div class="a4-paper">
+    <div class="preview-area" id="previewArea">
+        <div class="preview-toolbar" aria-label="Preview zoom controls">
+            <button type="button" id="zoomOutBtn" title="Zoom out">−</button>
+            <span class="preview-zoom-label" id="zoomLabel">Auto</span>
+            <button type="button" id="zoomInBtn" title="Zoom in">+</button>
+            <button type="button" id="zoomFitBtn" class="active" title="Fit page to screen">Fit</button>
+            <button type="button" id="zoomResetBtn" title="Actual size (100%)">100%</button>
+        </div>
+        <div class="preview-stage" id="previewStage">
+        <div class="a4-paper" id="a4Paper">
             <div class="cover-content">
                 <div class="header-title">AHSANULLAH UNIVERSITY OF SCIENCE AND TECHNOLOGY</div>
                 
@@ -446,23 +501,182 @@
 
             </div>
         </div>
+        </div>
     </div>
 
     <script>
         const courseDatabase = {
-            "EEE 1102": { name: "Electrical Circuits I Lab", experiments: [ { no: "01", title: "Fundamentals of AC circuit - Familiarization with Wave shape and Measurement of R.M.S. Value, Frequency" }, { no: "02", title: "Verification of Superposition Theorem" }, { no: "03", title: "Verification of Thevenin's Theorem" }, { no: "04", title: "Verification of Norton's Theorem" }, { no: "05", title: "Verification of Maximum Power Transfer Theorem" }, { no: "06", title: "Study of Transformer" }, { no: "07", title: "Measurement of line & phase current and voltage relationships for balanced 3-Φ load" } ] },
-            "EEE 1110": { name: "Programming Language Lab", experiments: [ { no: "01", title: "Introduction to C++" }, { no: "02", title: "Variables, operators and type conversions" }, { no: "03", title: "Conditional statements" }, { no: "04", title: "Loops" }, { no: "05", title: "Arrays and Strings" }, { no: "06", title: "Functions" }, { no: "07", title: "Pointers and Dynamic Memory" }, { no: "08", title: "File Handling" }, { no: "09", title: "Object Oriented Programming" } ] },
-            "EEE 1202": { name: "Electrical Circuits II Lab", experiments: [ { no: "01", title: "Fundamentals of AC circuit - Familiarization with Wave shape and Measurement of R.M.S. Value, Frequency" }, { no: "02", title: "Study of RLC Series Resonance" }, { no: "03", title: "Study of RLC Parallel Resonance" }, { no: "04", title: "Measurement of line & phase current and voltage relationships for balanced 3-Φ load" }, { no: "05", title: "Study of Power Factor Improvement" }, { no: "06", title: "Determination of Equivalent Circuit of a Single Phase Transformer" }, { no: "07", title: "Study of Three Phase Induction Motor" } ] },
-            "EEE 1204": { name: "Electronic Circuits-I Lab", experiments: [ { no: "01", title: "I-V characteristics of diode" }, { no: "02", title: "Diode rectifier circuits" }, { no: "03", title: "Zener diode as voltage regulator" }, { no: "04", title: "Transistor characteristics" }, { no: "05", title: "Transistor as an amplifier" }, { no: "06", title: "Transistor as a switch" }, { no: "07", title: "Feedback amplifier" } ] },
-            "EEE 2104": { name: "Digital Circuit Design Lab", experiments: [ { no: "01", title: "Introduction to different digital ICs" }, { no: "02", title: "Design and realization of combinational circuits" }, { no: "03", title: "Design and realization of code converters" }, { no: "04", title: "Design and realization of Encoder and Decoder" }, { no: "05", title: "Design and realization of Multiplexer and De-multiplexer" }, { no: "06", title: "Design and realization of Adders and Subtractors" }, { no: "07", title: "Design and realization of Comparators" }, { no: "08", title: "Study of Programmable Logic Array (PLA)" } ] },
-            "EEE 2106": { name: "Electrical Machineries Lab", experiments: [ { no: "01", title: "Performance Tests on Single Phase Transformer" }, { no: "02", title: "To determine the regulation and efficiency of single phase transformer" }, { no: "03", title: "Study of Three Phase Induction Motor" }, { no: "04", title: "Determination of Equivalent Circuit of Three Phase Induction Motor" }, { no: "05", title: "Study of DC Generator" }, { no: "06", title: "Study of DC Motor" }, { no: "07", title: "Speed control of DC Motor" } ] },
-            "EEE 2200": { name: "Electrical Installations", experiments: [ { no: "01", title: "Introduction to AutoCAD" }, { no: "02", title: "Familiarization with Drafting Settings and Drawing workspace" }, { no: "03", title: "Understanding of residential wiring diagram" }, { no: "04", title: "Understanding of industrial wiring diagram" }, { no: "05", title: "Designing and drawing of simple residential floor plan with wiring" }, { no: "06", title: "Designing and drawing of simple commercial floor plan with wiring" }, { no: "07", title: "Study of different types of protection devices" }, { no: "08", title: "Design of Distribution Boards" } ] },
-            "EEE 2204": { name: "Electronics II Lab", experiments: [ { no: "01", title: "Study of Class A Power Amplifier" }, { no: "02", title: "Study of Class B and Class C Power Amplifier" }, { no: "03", title: "Study of Operational Amplifier (Op-Amp)" }, { no: "04", title: "Op-Amp as Inverting Amplifier" }, { no: "05", title: "Op-Amp as Non-Inverting Amplifier" }, { no: "06", title: "Op-Amp as Comparator and Schmitt Trigger" }, { no: "07", title: "Op-Amp applications" } ] },
-            "EEE 2210": { name: "Electronic Circuits and Systems Simulation Lab", experiments: [ { no: "01", title: "Introduction of semiconductor device in Pspice" }, { no: "02", title: "Diode Application circuit simulation" }, { no: "03", title: "Transistor application circuit simulation" }, { no: "04", title: "Op-Amp circuit simulation" }, { no: "05", title: "Oscillator circuit simulation" }, { no: "06", title: "Filter circuit simulation" }, { no: "07", title: "Rectifier circuit simulation" } ] },
-            "EEE 2226": { name: "Numerical Methods for Engineering Lab", experiments: [ { no: "01", title: "Introduction to MATLAB (Part 1)" }, { no: "02", title: "Applications of MATLAB (Loops & Conditionals)" }, { no: "03", title: "Solution of Linear Equation Systems" }, { no: "04", title: "Solution of Nonlinear Equations" }, { no: "05", title: "Numerical Interpolation and Fitting" }, { no: "06", title: "Numerical Differentiation" }, { no: "07", title: "Numerical Integration" }, { no: "08", title: "Ordinary Differential Equations" } ] },
-            "EEE 3110": { name: "Microcontroller and Microprocessor Lab", experiments: [ { no: "00", title: "Introduction to Arduino Microcontroller and Arduino IDE" }, { no: "01", title: "Interface of Digital Input (Push Button) with Arduino" }, { no: "02", title: "Interface of Digital Output (LED) with Arduino" }, { no: "03", title: "Interface of Analog Input (Potentiometer) with Arduino" }, { no: "04", title: "Interface of Analog Output (PWM) with Arduino" }, { no: "05", title: "Serial Communication with Arduino" }, { no: "06", title: "Interface of 16×2 LCD with Arduino" }, { no: "07", title: "Study of Interrupts in Arduino" }, { no: "08", title: "Interface of different sensors with Arduino" }, { no: "09", title: "Application project" } ] },
-            "EEE 3208": { name: "Communication Engineering Lab", experiments: [ { no: "01", title: "Study of Amplitude Modulation (AM) and Demodulation [Double Side Band (DSB) Transmission and Reception]" }, { no: "02", title: "Study of Frequency Modulation (FM) and Demodulation [Transmission and Reception]" }, { no: "03", title: "Study of Phase Modulation and Demodulation" }, { no: "04", title: "Study of Pulse Amplitude Modulation (PAM)" }, { no: "05", title: "Study of Pulse Width Modulation (PWM)" }, { no: "06", title: "Study of Pulse Code Modulation (PCM)" }, { no: "07", title: "Study of Digital Modulation Techniques (PSK, DPSK, FSK and BFSK)" }, { no: "08", title: "Study of PCM and DM" } ] },
-            "EEE 3218": { name: "Digital Signal Processing Lab", experiments: [ { no: "01", title: "Introduction to Basic Signal Generation in MATLAB" }, { no: "02", title: "Discrete-Time Systems and Difference Equations" }, { no: "03", title: "Analysis of Discrete-Time Linear Systems" }, { no: "04", title: "DFT and FFT" }, { no: "05", title: "Design and Implementation of FIR filters" }, { no: "06", title: "Design and Implementation of IIR filters" }, { no: "07", title: "Multirate Signal Processing" }, { no: "08", title: "Application project" } ] },
+            "EEE 1102": { name: "Electrical Circuits-I Lab", experiments: [
+                { no: "01", title: "Uses of Different Types of Switches" },
+                { no: "02", title: "Verification of Ohm's Law" },
+                { no: "03", title: "To investigate the characteristics of a series DC circuit" },
+                { no: "04", title: "To investigate the characteristics of a Parallel DC circuit" },
+                { no: "05", title: "Use of Galvanometer as Ammeter and Voltmeter" },
+                { no: "06", title: "Introduction to LTspice and verification of superposition theorem using simulation" },
+                { no: "07", title: "Finding Equivalent resistance using simulation in LTSpice by Potentiometer method, Voc/Isc method and Vs/Is method" },
+                { no: "08", title: "Verification of Thevenin's Theorem and Maximum Power Transfer Theorem" },
+                { no: "09", title: "Introduction to Oscilloscope Operation" }
+            ] },
+            "EEE 1110": { name: "Programming Language Laboratory", experiments: [
+                { no: "01", title: "Introduction to the C++" },
+                { no: "02", title: "Variables, operators and type conversions" },
+                { no: "03", title: "Selection statements" },
+                { no: "04", title: "Iteration" },
+                { no: "05", title: "Function" },
+                { no: "06", title: "Arrays" },
+                { no: "07", title: "Pointers" },
+                { no: "08", title: "Strings" },
+                { no: "09", title: "Structures and Classes" },
+                { no: "10", title: "File I/O and Vector" }
+            ] },
+            "EEE 1202": { name: "Electrical Circuit-II Lab", experiments: [
+                { no: "01", title: "Fundamentals of Ac circuit - Familiarization with Wave shape and Measurement of R.M.S. Value, Frequency and Phase Difference" },
+                { no: "02", title: "Determination of the Bandwidth and Quality Factor of a Series RLC Circuit" },
+                { no: "03", title: "Study of Resonance Behavior of a Series RLC Circuit with Variable Capacitance" },
+                { no: "04", title: "Study of Resonance Behavior of a Parallel RLC Circuit with Variable Capacitance" },
+                { no: "05", title: "Measurement of AC Power Using Wattmeter" },
+                { no: "06", title: "Study of a 3-Φ System with Balanced Load" },
+                { no: "07", title: "Determination of Phase Sequence of a 3-Φ System" },
+                { no: "08", title: "Study of RC Filter Characteristics" }
+            ] },
+            "EEE 1204": { name: "Electronic Circuits - I Lab", experiments: [
+                { no: "01", title: "I-V Characteristics of diode" },
+                { no: "02", title: "Diode rectifier circuits" },
+                { no: "03", title: "Clipper and Clamper circuits" },
+                { no: "04", title: "Zener Diode applications" },
+                { no: "05", title: "The output characteristics of CE (common emitter) configuration of BJT" },
+                { no: "06", title: "The BJT Biasing Circuits" },
+                { no: "07", title: "Frequency Response of a CE (Common Emitter) Amplifier Circuit And Measurement of Input And Output Impedance" },
+                { no: "08", title: "The I - V Characteristics of an N - Channel Enhancement type MOSFET" }
+            ] },
+            "EEE 2104": { name: "Digital Circuit Design Lab", experiments: [
+                { no: "01", title: "Introduction to different digital ICs" },
+                { no: "02", title: "Introduction to Combinational Logic and K-map Minimization" },
+                { no: "03", title: "Introduction to Adder Circuit" },
+                { no: "04", title: "Introduction to BCD Adder" },
+                { no: "05", title: "Introduction to Multiplexers and Demultiplexer" },
+                { no: "06", title: "Introduction to Encoders and Decoders" },
+                { no: "07", title: "Introduction to Sequential Logic Circuits" },
+                { no: "08", title: "Introduction to Shift-Register & Counter" },
+                { no: "09", title: "Introduction to CMOS INVERTER" },
+                { no: "10", title: "Introduction to EMITTER-COUPLED LOGIC (ECL)" }
+            ] },
+            "EEE 2106": { name: "Electrical Machineries Lab", experiments: [
+                { no: "01", title: "Performance Tests on Single Phase Transformer" },
+                { no: "02", title: "To determine the regulation of a transformer under different power factor" },
+                { no: "03", title: "Parallel operation of transformers" },
+                { no: "04", title: "Study of Three-Phase Transformers and find out the efficiency" },
+                { no: "05", title: "Determination of Circuit Parameters of a 3 Phase Induction Motor" },
+                { no: "06", title: "Load Characteristics of a 3 Phase Slip Ring Induction Motor" },
+                { no: "07", title: "Measuring Synchronous Generator Model Parameters" },
+                { no: "08", title: "Parallel Operation of Alternators" },
+                { no: "09", title: "Plotting of V-curves for Synchronous motor and Drawing Phasor diagram of a Synchronous motor" },
+                { no: "10", title: "To Find the Efficiency of a Shunt Generator" },
+                { no: "11", title: "Speed Control of a DC Shunt Motor" }
+            ] },
+            "EEE 2200": { name: "Electrical Installations", experiments: [
+                { no: "01", title: "Introduction to AutoCAD" },
+                { no: "02", title: "Familiarization with Drafting Settings and Drawing with AutoCAD Tools" },
+                { no: "03", title: "Familiarization with Various types of Drawing Tools and Modify Tools" },
+                { no: "04", title: "Designing the symbols of Meter, MDB, DB, SB through AutoCAD" },
+                { no: "05", title: "Designing the symbols of Ceiling Fan, Wall Bracket Light, 5A/10A 2 Pin Socket and Tube Light through AutoCAD" },
+                { no: "06", title: "Design a flat using commercially available AutoCAD software" },
+                { no: "07", title: "Inserting symbols in a flat using commercially available AutoCAD software" },
+                { no: "08", title: "Wiring of a flat using commercially available AutoCAD software" },
+                { no: "09", title: "Drawing the Circuit Diagram of a flat using commercially available AutoCAD software" }
+            ] },
+            "EEE 2204": { name: "Electronic Circuits – II Lab", experiments: [
+                { no: "01", title: "Study of Class A Power Amplifier" },
+                { no: "02", title: "Study of Class B and Class C Power Amplifier" },
+                { no: "03", title: "Study of a voltage series feedback amplifier circuit" },
+                { no: "04", title: "Study of a current series feedback amplifier circuit" },
+                { no: "05", title: "Introduction to OPAMPs" },
+                { no: "06", title: "Application of OPAMPs" },
+                { no: "07", title: "Design and study of a -40dB/decade low pass Butterworth filter" },
+                { no: "08", title: "Study of Wien Bridge Oscillator" }
+            ] },
+            "EEE 2210": { name: "Electronics Simulation Lab", experiments: [
+                { no: "01", title: "Introduction of semiconductor device in Pspice" },
+                { no: "02", title: "Diode Analysis" },
+                { no: "03", title: "Concept of BJT, JFET, MOSFET in Pspice" },
+                { no: "04", title: "Application of Opamp" },
+                { no: "05", title: "Application of Opamp" },
+                { no: "06", title: "ACTIVE FILTER" },
+                { no: "07", title: "Oscillator Circuit" }
+            ] },
+            "EEE 2226": { name: "Numerical Methods for Engineering Lab", experiments: [
+                { no: "01", title: "Introduction to MATLAB" },
+                { no: "02", title: "Applications of MATLAB" },
+                { no: "03", title: "Curve Fitting" },
+                { no: "04", title: "Solution of Simultaneous Linear Algebraic Equations" },
+                { no: "05", title: "Solutions to Non-Linear Equations (Bisection Method & False-Position Method)" },
+                { no: "06", title: "Solutions to Non-Linear Equations (Newton Raphson Method & Secant Method)" },
+                { no: "07", title: "Interpolation" },
+                { no: "08", title: "Numerical Differentiation" },
+                { no: "09", title: "Numerical Integration" },
+                { no: "10", title: "Solutions to Linear Differential Equations" }
+            ] },
+            "EEE 3100": { name: "Fundamentals of Electrical Design", experiments: [
+                { no: "01", title: "Introduction to EEE 3100: Project Planning and Management" },
+                { no: "02", title: "Introduction to Simulink" },
+                { no: "03", title: "Amplitude Modulation and Demodulation" },
+                { no: "04", title: "Introduction to Proteus" },
+                { no: "05", title: "PCB Design using Proteus" },
+                { no: "06", title: "Arduino Proteus Library" }
+            ] },
+            "EEE 3106": { name: "Power Systems Lab", experiments: [
+                { no: "01", title: "Study of Power Factor Improvement Plant" },
+                { no: "02", title: "Determination of ABCD parameters of transmission lines using Simulink" },
+                { no: "03", title: "Observation of the Ferranti effect in a long transmission line using MATLAB Simulink" },
+                { no: "04", title: "Study of String Efficiency of Suspension Type Insulator" },
+                { no: "05", title: "To conduct a performance assessment and comparative analysis of ring and radial distribution network configurations" },
+                { no: "06", title: "Formation of Bus Admittance Matrix for a Power System Network" },
+                { no: "07", title: "Study of Power Flow and Voltage Profile Enhancement Using Series and Shunt Compensator (MATLAB/SIMULINK)" }
+            ] },
+            "EEE 3110": { name: "Microcontroller and Microprocessor Laboratory", experiments: [
+                { no: "01", title: "Serial Monitor" },
+                { no: "02", title: "Light Emitting Diode" },
+                { no: "03", title: "Switch" },
+                { no: "04", title: "Liquid Crystal Display" },
+                { no: "05", title: "Seven Segment Display" },
+                { no: "06", title: "Analog Operation" },
+                { no: "07", title: "Keypad" },
+                { no: "08", title: "SUART Communication" }
+            ] },
+            "EEE 3208": { name: "Communication Theory Lab", experiments: [
+                { no: "01", title: "Study of Amplitude Modulation (AM) and Demodulation. [Double Side Band (DSB) Transmission and Reception]" },
+                { no: "02", title: "Study of Amplitude Modulation (AM) and Demodulation. [Single Side Band (SSB) Transmission and Reception]" },
+                { no: "03", title: "Study of Frequency Modulation" },
+                { no: "04", title: "Study of Signal Sampling and Reconstruction" },
+                { no: "05", title: "Study of Time Division Multiplexing System" },
+                { no: "06", title: "Study of FDM (Multiplexer and Demultiplexer)" },
+                { no: "07", title: "Study of Pulse Code Modulation" },
+                { no: "08", title: "Study of Communication Using Optical Link" },
+                { no: "09", title: "Study of Delta Modulation and Demodulation" },
+                { no: "10", title: "Study of EPABX Trainer System" }
+            ] },
+            "EEE 3212": { name: "Electrical and Electronics Instrumentation Lab", experiments: [
+                { no: "00", title: "Introduction to Multi channel DC power supply" },
+                { no: "00", title: "Introduction to Digital Oscilloscope" },
+                { no: "03", title: "Introduction to Thermistor, Light Dependent Resistor (LDR) and Photodiode" },
+                { no: "04", title: "Phase angle measurement with Polarized logic circuits" },
+                { no: "05", title: "Study of Basic Differential Amplifier" },
+                { no: "06", title: "Precision Rectifiers in Signal Processing" },
+                { no: "07", title: "Study of Instrumentation Amplifier" },
+                { no: "02", title: "Introduction to 555 timers" },
+                { no: "08", title: "Introduction to Analog to Digital (A/D) and Digital to Analog (D/A) conversions" },
+                { no: "11", title: "Introduction to strain gauge, environmental measurements and ultrasonic transmitter/receiver" }
+            ] },
+            "EEE 3218": { name: "Digital Signal Processing Lab", experiments: [
+                { no: "01", title: "Introduction to the DSP Lab" },
+                { no: "02", title: "Sampling and Quantization of Signals" },
+                { no: "03", title: "Generation and Operation on Discrete-Time Sequence" },
+                { no: "04", title: "Transforms and Discrete-Time Systems" },
+                { no: "05", title: "Digital Filter Design (Part-1)" },
+                { no: "06", title: "Digital Filter Design (Part-2)" },
+                { no: "07", title: "Application of Signal Processing (Part-1)" },
+                { no: "08", title: "Application of Signal Processing (Part-2)" }
+            ] },
             "EEE 4106": { name: "Control System I Lab", experiments: [ { no: "01", title: "Study of the transient response of Ist and 2nd order circuit" }, { no: "02", title: "Design and Transient Analysis of Lead Compensation Network" }, { no: "03", title: "Design and Transient Analysis of Lag Compensation Network" }, { no: "04", title: "Design and Transient Analysis of Lead-Lag Compensation Network" }, { no: "05", title: "Study of Frequency Response using Bode Plot" }, { no: "06", title: "Study of Frequency Response using Nyquist Plot" }, { no: "07", title: "Design of P, PI and PID Controllers" } ] },
             "EEE 4134": { name: "VLSI-I Lab", experiments: [ { no: "01", title: "Combinational Logic Circuit Design in Verilog HDL" }, { no: "02", title: "Digital System Design Using Verilog HDL" }, { no: "03", title: "Synchronous Sequential Circuit Design" }, { no: "04", title: "Asynchronous Sequential Circuit Design" }, { no: "05", title: "Finite State Machine Design" }, { no: "06", title: "Dataflow Modeling in VLSI" }, { no: "07", title: "Design of 4-bit ALU" }, { no: "08", title: "Design of Multiplexers and Decoders" } ] },
             "EEE 4138": { name: "Digital Electronics II Lab", experiments: [ { no: "01", title: "Diode-Resistor Logic (DRL)" }, { no: "02", title: "Transistor-Transistor Logic (TTL) Inverter Characteristics" }, { no: "03", title: "CMOS Logic Gates and their characteristics" }, { no: "04", title: "Study of Flip-Flops (SR, JK, D, T)" }, { no: "05", title: "Design of Binary Counters" }, { no: "06", title: "Design of Shift Registers" }, { no: "07", title: "Design of Asynchronous Counters" }, { no: "08", title: "Design of Synchronous Counters" } ] },
@@ -799,11 +1013,72 @@
             setTimeout(() => { window.print(); }, 100); 
         }
 
+        // Preview Auto-Scaling & Zoom Controls
+        let previewZoomMode = 'fit'; // 'fit' | 'manual'
+        let previewZoomScale = 1;
+
+        function applyPreviewZoom() {
+            const area = document.getElementById('previewArea');
+            const stage = document.getElementById('previewStage');
+            const paper = document.getElementById('a4Paper');
+            const label = document.getElementById('zoomLabel');
+            const fitBtn = document.getElementById('zoomFitBtn');
+            const resetBtn = document.getElementById('zoomResetBtn');
+            if (!area || !stage || !paper) return;
+
+            const paperW = paper.offsetWidth;
+            const paperH = paper.offsetHeight;
+            if (!paperW || !paperH) return;
+
+            if (previewZoomMode === 'fit') {
+                const availW = Math.max(220, area.clientWidth - (window.innerWidth <= 800 ? 20 : 80));
+                previewZoomScale = Math.min(1, availW / paperW);
+            }
+
+            paper.style.transformOrigin = 'top center';
+            paper.style.transform = `scale(${previewZoomScale})`;
+            stage.style.width = `${Math.round(paperW * previewZoomScale)}px`;
+            stage.style.height = `${Math.round(paperH * previewZoomScale)}px`;
+
+            const pct = Math.round(previewZoomScale * 100);
+            label.textContent = previewZoomMode === 'fit' ? `Fit (${pct}%)` : `${pct}%`;
+            fitBtn.classList.toggle('active', previewZoomMode === 'fit');
+            resetBtn.classList.toggle('active', previewZoomMode === 'manual' && pct === 100);
+        }
+
+        document.getElementById('zoomOutBtn').addEventListener('click', () => {
+            previewZoomMode = 'manual';
+            previewZoomScale = Math.max(0.3, Math.round((previewZoomScale - 0.1) * 10) / 10);
+            applyPreviewZoom();
+        });
+
+        document.getElementById('zoomInBtn').addEventListener('click', () => {
+            previewZoomMode = 'manual';
+            previewZoomScale = Math.min(1.5, Math.round((previewZoomScale + 0.1) * 10) / 10);
+            applyPreviewZoom();
+        });
+
+        document.getElementById('zoomFitBtn').addEventListener('click', () => {
+            previewZoomMode = 'fit';
+            applyPreviewZoom();
+        });
+
+        document.getElementById('zoomResetBtn').addEventListener('click', () => {
+            previewZoomMode = 'manual';
+            previewZoomScale = 1;
+            applyPreviewZoom();
+        });
+
+        window.addEventListener('resize', () => {
+            if (previewZoomMode === 'fit') applyPreviewZoom();
+        });
+
         // Initialize App
         loadPersonalDataFromStorage(); // Load saved profile info before updating layout/preview
         applyDefaultLayoutForType();
         inputs.subTypeSelect.dispatchEvent(new Event('change'));
         inputs.deptSelect.dispatchEvent(new Event('change'));
+        applyPreviewZoom();
     </script>
 </body>
 </html>
